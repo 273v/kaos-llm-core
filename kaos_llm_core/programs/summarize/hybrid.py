@@ -116,7 +116,7 @@ class HybridSummary(Program):
         else:
             self.summarize = AbstractiveSummary(**abstractive_kwargs)
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

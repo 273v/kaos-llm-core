@@ -258,7 +258,7 @@ class TestR3Finding5ThinkingConfig:
             captured_kwargs.append(dict(kwargs))
             return kwargs
 
-        cot._prepare_call_kwargs = capturing_prepare  # ty: ignore[invalid-assignment]
+        cot._prepare_call_kwargs = capturing_prepare
 
         await cot(text="test scenario")
 

@@ -61,7 +61,7 @@ class _StubLLMTieBreak(Program):
         self._label_set = label_set
         self._picked_name = picked_name
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self, *, text: str, parent_id: str | None = None
     ) -> Classification:
         return Classification(

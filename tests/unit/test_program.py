@@ -229,7 +229,7 @@ class TestProgramSaveLoad:
         assert prog.classify.instructions == "v1 classify instructions"
 
         # Hyperparameters were not in the v1 file, so the in-code value sticks
-        assert prog.extract._kwargs.get("temperature") == prog.tuned_temperature_before_load  # ty: ignore[unresolved-attribute]
+        assert prog.extract._kwargs.get("temperature") == prog.tuned_temperature_before_load  # ty: ignore[missing-attribute]
 
     def test_load_future_version_raises(self, tmp_path) -> None:  # type: ignore[no-any-explicit]
         """A v999 file from a future kaos-llm-core release should be rejected."""

@@ -190,7 +190,7 @@ class PrototypeClassify(Program):
             },
         )
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

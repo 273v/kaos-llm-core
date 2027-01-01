@@ -146,7 +146,7 @@ class QueryFocusedSummary(Program):
         else:
             self.summarize = AbstractiveSummary(**abstractive_kwargs)
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,
@@ -204,14 +204,15 @@ class QueryFocusedSummary(Program):
         # numpy ``argpartition`` is fine on the small k we work with.
         cap = min(self._top_k, scores.shape[0])
         if cap == scores.shape[0]:
-            order_by_score = np.argsort(-scores)
+            ranked = np.argsort(-scores)
         else:
             partition = np.argpartition(-scores, cap - 1)[:cap]
-            order_by_score = partition[np.argsort(-scores[partition])]
+            ranked = partition[np.argsort(-scores[partition])]
+        order_by_score = [int(i) for i in ranked]
 
         # Materialise picks in source order so the joined passage
         # reads as a coherent narrative.
-        picks_idx = sorted(int(i) for i in order_by_score)
+        picks_idx = sorted(order_by_score)
         passage = self._joiner.join(sentences[i].text for i in picks_idx)
         picks_meta = [
             {

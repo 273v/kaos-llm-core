@@ -254,7 +254,7 @@ class TestCloneCall:
         original = _make_call()
         # Pin a non-pickleable resource on the call to force the deepcopy
         # path to fail. A lambda binding to a local closure is enough.
-        original._unpickleable = lambda: original  # ty: ignore[unresolved-attribute]
+        original._unpickleable = lambda: original  # ty: ignore[missing-attribute]
         clone = clone_call(original)
         # Even with the fallback, the examples list is a fresh object.
         assert clone.examples is not original.examples

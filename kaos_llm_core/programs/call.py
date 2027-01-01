@@ -543,7 +543,7 @@ class Call:
                         f"Check model ({model}) and API key configuration.",
                     )
                     invocation.error = err
-                    err.invocation = invocation  # ty: ignore[unresolved-attribute]
+                    err.invocation = invocation  # ty: ignore[missing-attribute]
                     # Phase 13A: charge any tokens already consumed before
                     # the provider raised. Many providers bill on attempt,
                     # not on success.
@@ -625,7 +625,7 @@ class Call:
                 last_error=last_validation_error,
             )
             invocation.error = err
-            err.invocation = invocation  # ty: ignore[unresolved-attribute]
+            err.invocation = invocation  # ty: ignore[missing-attribute]
             # Phase 13A: even on the failure path the trial still pays
             # for the tokens the provider already consumed. Publish
             # before raising so a Reflective optimizer that catches the

@@ -141,7 +141,7 @@ class ExtractiveSummary(Program):
         self._diversify = diversify
         self._joiner = joiner
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

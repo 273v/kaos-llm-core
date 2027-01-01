@@ -280,6 +280,6 @@ class TestFinding6OptionalOutputFields:
         assert not outputs["nickname"].is_required(), "nickname should be optional but was required"
 
 
-async def _extract_for_finding6(text: str) -> _ResultModelForFinding6:  # ty: ignore[empty-body]
+async def _extract_for_finding6(text: str) -> _ResultModelForFinding6:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
     """Extract name."""
     ...

@@ -13,7 +13,7 @@ Custom rubrics may be passed as free-form strings.
 from __future__ import annotations
 
 import asyncio
-from typing import Any, cast
+from typing import Any
 
 from kaos_core.logging import get_logger
 from kaos_llm_client import BaseProviderClient
@@ -134,7 +134,7 @@ class LLMJudge:
 
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
                 result = pool.submit(asyncio.run, self.acall(prediction, gold)).result()
-                return cast(float, result)
+                return result
         return asyncio.run(self.acall(prediction, gold))
 
 

@@ -136,13 +136,13 @@ class TestCreateOutputModel:
         model = create_output_model(SimpleExtract)
         assert model.__name__ == "SimpleExtractOutput"
         instance = model.model_validate({"entities": ["SEC", "Acme"]})
-        assert instance.entities == ["SEC", "Acme"]  # ty: ignore[unresolved-attribute]
+        assert instance.entities == ["SEC", "Acme"]  # ty: ignore[missing-attribute]
 
     def test_multi_field(self) -> None:
         model = create_output_model(MultiField)
         instance = model.model_validate({"label": "legal", "confidence": 0.95})
-        assert instance.label == "legal"  # ty: ignore[unresolved-attribute]
-        assert instance.confidence == 0.95  # ty: ignore[unresolved-attribute]
+        assert instance.label == "legal"  # ty: ignore[missing-attribute]
+        assert instance.confidence == 0.95  # ty: ignore[missing-attribute]
 
     def test_validation_error(self) -> None:
         model = create_output_model(MultiField)

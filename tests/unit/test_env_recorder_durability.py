@@ -141,7 +141,7 @@ def _wait_for_path(path: Path, timeout_s: float = 15.0) -> bool:
 
 def _spawn(method: str, target: Any, args: tuple[Any, ...]) -> multiprocessing.Process:
     ctx = multiprocessing.get_context(method)
-    proc: multiprocessing.Process = ctx.Process(target=target, args=args)  # ty: ignore[unresolved-attribute]
+    proc: multiprocessing.Process = ctx.Process(target=target, args=args)  # ty: ignore[missing-attribute]
     proc.start()
     return proc
 

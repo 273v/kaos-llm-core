@@ -194,10 +194,12 @@ class TestToSignatureCitedProvenance:
         Sig = schema.to_signature(provenance="cited")
 
         date_field = Sig.model_fields["date"].annotation
+        assert isinstance(date_field, type)
         assert issubclass(date_field, Cited)
         assert _generic_args(date_field)[0] is datetime.date
 
         parties_field = Sig.model_fields["parties"].annotation
+        assert isinstance(parties_field, type)
         assert issubclass(parties_field, Cited)
         # Cited[list[str]] — inner is parametrized list.
         inner = _generic_args(parties_field)[0]
@@ -297,6 +299,8 @@ class TestJsonSchemaEmission:
         grounded = base.to_signature(provenance="grounded")
 
         assert bare.model_fields["n"].annotation is str
-        assert issubclass(cited.model_fields["n"].annotation, Cited)
+        cited_field = cited.model_fields["n"].annotation
+        assert isinstance(cited_field, type)
+        assert issubclass(cited_field, Cited)
         # Grounded is a discriminated union; distinct from both.
         assert cited.model_fields["n"].annotation is not grounded.model_fields["n"].annotation

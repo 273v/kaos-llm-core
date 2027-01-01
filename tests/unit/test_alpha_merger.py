@@ -443,7 +443,7 @@ class TestContract:
         call_count = {"n": 0}
 
         class CountingDate(AlphaDateExtractor):
-            def extract_spans(self, text: str):  # type: ignore[override,no-untyped-def]  # ty: ignore[invalid-method-override]
+            def extract_spans(self, text: str):  # type: ignore[override,no-untyped-def]  # ty: ignore[incompatible-method-override]
                 call_count["n"] += 1
                 yield from super().extract_spans(text)
 

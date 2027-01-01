@@ -35,7 +35,7 @@ def _python_type_for_field(
         return _python_type_for_field(types_block[type_name], types_block)
     if "array" in type_spec and isinstance(type_spec["array"], dict):
         item_type = _python_type_for_field(type_spec["array"], types_block)
-        return list[item_type]  # type: ignore[valid-type]
+        return list[item_type]  # ty: ignore[invalid-type-form]  # runtime-built annotation
     json_type = type_spec.get("type")
     if json_type == "string":
         if "enum" in type_spec:
@@ -50,7 +50,7 @@ def _python_type_for_field(
     if json_type == "array":
         if "items" in type_spec and isinstance(type_spec["items"], dict):
             item_type = _python_type_for_field(type_spec["items"], types_block)
-            return list[item_type]  # type: ignore[valid-type]
+            return list[item_type]  # ty: ignore[invalid-type-form]  # runtime-built annotation
         return list[Any]
     if json_type == "object":
         return dict[str, Any]

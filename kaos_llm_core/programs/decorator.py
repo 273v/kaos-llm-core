@@ -109,11 +109,11 @@ def llm_call(
 
         # Expose the underlying Call for introspection.
         # functools.wraps returns a function; ty cannot see dynamic attrs on it.
-        wrapper._call = call  # ty: ignore[unresolved-attribute]
-        wrapper._signature_class = sig_cls  # ty: ignore[unresolved-attribute]
+        wrapper._call = call  # ty: ignore[missing-attribute]
+        wrapper._signature_class = sig_cls  # ty: ignore[missing-attribute]
         # ``None`` when the signature is multi-output. Useful for tests
         # and introspection — never read by the runtime path.
-        wrapper._unwrap_field = _unwrap_field  # ty: ignore[unresolved-attribute]
+        wrapper._unwrap_field = _unwrap_field  # ty: ignore[missing-attribute]
 
         return wrapper
 

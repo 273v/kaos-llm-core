@@ -203,7 +203,7 @@ class ChunkedClassify(Program):
                 cache_hits += 1
         return out, cache_hits, len(out)
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,
