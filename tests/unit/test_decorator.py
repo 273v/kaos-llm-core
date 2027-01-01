@@ -41,7 +41,7 @@ class TitleAndConfidence(BaseModel):
 
 class TestFunctionToSignature:
     def test_simple_function(self) -> None:
-        async def extract(text: str) -> str:  # ty: ignore[empty-body]
+        async def extract(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Extract entities."""
             ...
 
@@ -54,7 +54,7 @@ class TestFunctionToSignature:
         assert get_instruction(sig) == "Extract entities."
 
     def test_pydantic_return_type(self) -> None:
-        async def extract(text: str) -> Entity:  # ty: ignore[empty-body]
+        async def extract(text: str) -> Entity:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Extract an entity."""
             ...
 
@@ -68,7 +68,7 @@ class TestFunctionToSignature:
         assert "result" not in outputs
 
     def test_multiple_params(self) -> None:
-        async def classify(text: str, category: str = "general") -> str:  # ty: ignore[empty-body]
+        async def classify(text: str, category: str = "general") -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Classify text."""
             ...
 
@@ -79,7 +79,7 @@ class TestFunctionToSignature:
         assert not inputs["category"].is_required()
 
     def test_list_return_type(self) -> None:
-        async def extract(text: str) -> list[str]:  # ty: ignore[empty-body]
+        async def extract(text: str) -> list[str]:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Extract items."""
             ...
 
@@ -112,7 +112,7 @@ class TestLLMCallDecorator:
         client = FunctionClient(function=fn)
 
         @llm_call(model="function-test")
-        async def extract(text: str) -> str:  # ty: ignore[empty-body]
+        async def extract(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Extract entities from text."""
             ...
 
@@ -125,7 +125,7 @@ class TestLLMCallDecorator:
 
     def test_decorator_exposes_call(self) -> None:
         @llm_call(model="test-model")
-        async def my_func(text: str) -> str:  # ty: ignore[empty-body]
+        async def my_func(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Test func."""
             ...
 
@@ -135,7 +135,7 @@ class TestLLMCallDecorator:
 
     def test_decorator_exposes_signature_class(self) -> None:
         @llm_call(model="test-model")
-        async def my_func(text: str) -> str:  # ty: ignore[empty-body]
+        async def my_func(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Test func."""
             ...
 
@@ -177,7 +177,7 @@ class TestSingleFieldUnwrap:
         """A `-> str` function gets the auto-unwrap path enabled."""
 
         @llm_call(model="test-model")
-        async def make_title(text: str) -> str:  # ty: ignore[empty-body]
+        async def make_title(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Produce a title."""
             ...
 
@@ -195,7 +195,7 @@ class TestSingleFieldUnwrap:
         """
 
         @llm_call(model="test-model")
-        async def make_titled(text: str) -> TitleAndConfidence:  # ty: ignore[empty-body]
+        async def make_titled(text: str) -> TitleAndConfidence:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Produce a titled summary."""
             ...
 
@@ -219,7 +219,7 @@ class TestSingleFieldUnwrap:
         """
 
         @llm_call(model="function-test")
-        async def make_title(text: str) -> str:  # ty: ignore[empty-body]
+        async def make_title(text: str) -> str:  # ty: ignore[invalid-implicit-return-in-function-with-stub-body]
             """Produce a short title for the input."""
             ...
 

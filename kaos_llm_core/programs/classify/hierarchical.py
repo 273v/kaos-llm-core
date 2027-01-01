@@ -112,7 +112,7 @@ class HierarchicalClassify(Program):
             current_parent = picked_name
         return path, level_results
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

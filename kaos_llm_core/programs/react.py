@@ -460,7 +460,7 @@ class ReAct(Program):
                     usage=TokenUsage(),
                     error=exc,
                 )
-                exc.invocation = no_trace_error_invocation  # ty: ignore[unresolved-attribute]
+                exc.invocation = no_trace_error_invocation  # ty: ignore[missing-attribute]
                 fire_hook(
                     call_hooks.on_call_error if call_hooks else None,
                     self._inner_call,
@@ -544,7 +544,7 @@ class ReAct(Program):
                 error=exc,
             )
             push_trace(error_trace)
-            exc.invocation = error_invocation  # ty: ignore[unresolved-attribute]
+            exc.invocation = error_invocation  # ty: ignore[missing-attribute]
             fire_hook(
                 call_hooks.on_call_error if call_hooks else None,
                 self._inner_call,

@@ -132,7 +132,7 @@ class RetrievalClassify(Program):
         self._corpus_vecs = vecs
         return vecs
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

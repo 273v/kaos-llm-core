@@ -55,7 +55,7 @@ class EnsembleClassify(Program):
     def named_calls(self) -> dict[str, Call | Program]:
         return {f"member_{i}": member for i, member in enumerate(self._members)}
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

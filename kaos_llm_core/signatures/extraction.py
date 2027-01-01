@@ -118,7 +118,7 @@ def _python_type_for_column(spec: ColumnSpec) -> Any:
         inner_type = _python_type_for_column(
             ColumnSpec(id=spec.id, column_type=inner_name, constraints={})
         )
-        return list[inner_type]
+        return list[inner_type]  # ty: ignore[invalid-type-form]  # runtime-built annotation
     # ``money`` / ``object`` / ``entity_role`` all project to dict[str, Any];
     # specific shape is described to the LLM via ColumnSpec.description +
     # ColumnSpec.constraints, not enforced by the compiled signature type.

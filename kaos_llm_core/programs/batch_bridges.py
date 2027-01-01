@@ -84,7 +84,7 @@ class PdfPagesInputSource:
         try:
             # kaos-pdf is the optional [pdf] extra; not declared in
             # 0.1.0a1 because it isn't on PyPI yet (returns in 0.1.0a2).
-            from kaos_pdf.extract import (  # ty: ignore[unresolved-import]
+            from kaos_pdf.extract import (  # ty: ignore[import-not-found]
                 extract_page_text,
                 get_page_count,
             )
@@ -203,7 +203,7 @@ class TabularRowsInputSource:
         try:
             # kaos-tabular is the optional [tabular] extra; not declared
             # in 0.1.0a1 because it isn't on PyPI yet (returns in 0.1.0a2).
-            from kaos_tabular.engine import (  # ty: ignore[unresolved-import]
+            from kaos_tabular.engine import (  # ty: ignore[import-not-found]
                 TabularEngine,
             )
         except ImportError as exc:

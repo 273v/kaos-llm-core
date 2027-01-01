@@ -28,7 +28,7 @@ the canonical behavior.
 
 from __future__ import annotations
 
-from typing import Any, Protocol, runtime_checkable
+from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 
 __all__ = ["HasOutputs", "OutputForwardingMixin"]
 
@@ -73,9 +73,12 @@ class OutputForwardingMixin:
     """
 
     # Subclasses (dataclasses with slots) declare ``outputs`` themselves.
-    # The annotation here is informational only — there is no shared slot
+    # The declaration here is for type checkers only — there is no shared slot
     # because mixins cannot extend a slotted dataclass's __slots__ tuple.
-    outputs: Any
+    if TYPE_CHECKING:
+
+        @property
+        def outputs(self) -> Any: ...
 
     def __getattr__(self, name: str) -> Any:
         # ``__getattr__`` is only called when normal lookup fails, so the

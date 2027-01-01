@@ -273,7 +273,7 @@ class Program:
             # (e.g. the eval harness) can read it from an except block.
             if invocation is not None:
                 invocation.error = exc
-                exc.invocation = invocation  # ty: ignore[unresolved-attribute]
+                exc.invocation = invocation  # ty: ignore[missing-attribute]
             fire_program_hook(
                 prog_hooks.on_program_error if prog_hooks else None,
                 self,

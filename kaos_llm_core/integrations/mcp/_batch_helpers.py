@@ -117,13 +117,13 @@ def open_workspace(context: KaosContext | None) -> WorkspaceMetadata | ToolResul
 
 
 import contextlib  # noqa: E402
-from collections.abc import Iterator  # noqa: E402
+from collections.abc import Generator  # noqa: E402
 
 
 @contextlib.contextmanager
 def workspace_or_error(
     context: KaosContext | None,
-) -> Iterator[WorkspaceMetadata | ToolResult]:
+) -> Generator[WorkspaceMetadata | ToolResult]:
     """Context-managed wrapper around :func:`open_workspace`.
 
     Yields either a live :class:`WorkspaceMetadata` or a
@@ -313,7 +313,7 @@ def build_input_source(
             try:
                 # kaos-pdf is the optional [pdf] extra; not declared in
                 # 0.1.0a1 because it isn't on PyPI yet (returns in 0.1.0a2).
-                from kaos_pdf.extract import (  # ty: ignore[unresolved-import]
+                from kaos_pdf.extract import (  # ty: ignore[import-not-found]
                     get_page_count,
                 )
 

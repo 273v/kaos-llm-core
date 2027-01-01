@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import contextvars
 import time
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
@@ -157,7 +157,7 @@ class TrialRunner:
     """
 
     @contextmanager
-    def trial(self, name: str) -> Iterator[Trial]:
+    def trial(self, name: str) -> Generator[Trial]:
         """Open a trial scope.
 
         Yields a :class:`Trial` that accumulates Invocation usage from

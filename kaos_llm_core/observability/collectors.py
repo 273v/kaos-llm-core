@@ -32,7 +32,7 @@ two-level trace tree without each layer duplicating bookkeeping.
 from __future__ import annotations
 
 import contextvars
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
@@ -51,7 +51,7 @@ _active_collector: contextvars.ContextVar[list[ExecutionTrace] | None] = context
 
 
 @contextmanager
-def collect_traces() -> Iterator[list[ExecutionTrace]]:
+def collect_traces() -> Generator[list[ExecutionTrace]]:
     """Open a fresh trace collector for the duration of the with-block.
 
     Yields the list that will receive traces. Nested ``collect_traces``

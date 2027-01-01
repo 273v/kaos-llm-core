@@ -86,8 +86,8 @@ def _build_test_pdf(path: Path, pages_text: list[str]) -> None:
     """Generate a tiny multi-page PDF using reportlab if available, else
     fall back to a hand-rolled minimal PDF that pypdfium2 can read."""
     try:
-        from reportlab.lib.pagesizes import letter  # ty: ignore[unresolved-import]
-        from reportlab.pdfgen import canvas  # ty: ignore[unresolved-import]
+        from reportlab.lib.pagesizes import letter  # ty: ignore[import-not-found]
+        from reportlab.pdfgen import canvas  # ty: ignore[import-not-found]
     except ImportError:
         # Hand-rolled minimal PDF (one text object per page).
         _build_minimal_pdf(path, pages_text)

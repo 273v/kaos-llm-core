@@ -142,7 +142,7 @@ class GLiNERExtract(Program):
         self._dup_label = bool(dup_label)
         self._multi_label = bool(multi_label)
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,

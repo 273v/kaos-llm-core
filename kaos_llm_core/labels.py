@@ -134,7 +134,7 @@ class LabelSet(KaosModel):
     # mental model callers already have. Field-tuple iteration is still
     # available via ``model_dump().items()`` when truly needed.
 
-    def __iter__(self) -> Iterator[Label]:  # ty: ignore[invalid-method-override]
+    def __iter__(self) -> Iterator[Label]:  # ty: ignore[incompatible-method-override]
         return iter(self.labels)
 
     def __len__(self) -> int:

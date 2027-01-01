@@ -67,7 +67,7 @@ dependencies = [
 # `opentelemetry-api` no-op tracer when no provider SDK is installed,
 # and through any user-configured exporter when one is.
 otel = [
-  "opentelemetry-api>=1.20",
+  "opentelemetry-api>=1.45.2",
 ]
 # Vision programs — typed VLM functions over rendered page images
 # (`kaos_llm_core.vision`). Pulls kaos-content's [images] extra
@@ -99,7 +99,7 @@ dev = [
   "pytest-asyncio>=1.3.0",
   "pytest-cov>=7.1.0",
   "ruff>=0.15.12",
-  "ty>=0.0.34,<0.1",
+  "ty>=1.5.0,<2",
 ]
 
 [tool.hatch.version]
@@ -136,6 +136,8 @@ addopts = [
 markers = [
   "integration: end-to-end behavior checks requiring API credentials",
   "live: tests that issue real, billable LLM API calls (skipped when keys absent)",
+  "network: requires outbound network access (skipped by the default gate)",
+  "slow: long-running tests (skipped by the default gate)",
   "unit: focused unit checks",
 ]
 

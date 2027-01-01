@@ -404,7 +404,7 @@ class RAG(Program):
         """
         return await self(question=question, documents=documents)
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         question: str,

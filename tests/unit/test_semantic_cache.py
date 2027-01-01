@@ -154,7 +154,7 @@ class TestSemanticCache:
             vec[embed_counter % 10] = 1.0
             return vec
 
-        cache._embed = unique_embed  # ty: ignore[invalid-assignment]
+        cache._embed = unique_embed
 
         for i in range(5):
             await cache.call(call, text=f"query {i}")
@@ -193,7 +193,7 @@ class TestExactInputFastPath:
             embed_call_count += 1
             return [1.0, 0.0, 0.0]
 
-        cache._embed = counting_embed  # ty: ignore[invalid-assignment]
+        cache._embed = counting_embed
 
         # First call: cold cache → embeds + LLM call
         await cache.call(call, text="byte identical input")
@@ -452,7 +452,7 @@ class TestDiskPersistence:
             vec[embed_counter % 10] = 1.0
             return vec
 
-        cache._embed = unique_embed  # ty: ignore[invalid-assignment]
+        cache._embed = unique_embed
 
         await cache.call(call, text="alpha")
         await cache.call(call, text="bravo")

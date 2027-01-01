@@ -99,7 +99,7 @@ class AbstractiveSummary(Program):
             **kwargs,
         )
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self, *, text: str, parent_id: str | None = None
     ) -> Summary[str]:
         result = await self.summarizer(text=text)
@@ -183,7 +183,7 @@ class CitedSummary(Program):
             **kwargs,
         )
 
-    async def forward(  # ty: ignore[invalid-method-override]
+    async def forward(  # ty: ignore[incompatible-method-override]
         self,
         *,
         text: str,
